@@ -7,5 +7,7 @@
         Task<Result> DeactivateAsync(DeactivateRequest request);
         Task<Result<IEnumerable<DeactivatedUsersResponse>>> GetAllDeactivatedAsync(CancellationToken cancellationToken = default);
         Task<Result> ReactivateUserAsync(ReactivateUserRequest request,CancellationToken cancellationToken = default);
+        Task<Result> UpdateEmailAsync(int id, UpdateEmailRequest request, CancellationToken cancellationToken = default);
+
     }
 }

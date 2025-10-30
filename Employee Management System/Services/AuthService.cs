@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace Employee_Management_System.Services
 {
-    public class AuthService(UserManager<ApplicationUser> _userManager, SignInManager<ApplicationUser> _signInManager, RoleManager<ApplicationRole> _roleManager, IJwtProvider _jwtProvider) : IAuthService
+    public class AuthService(UserManager<ApplicationUser> _userManager, SignInManager<ApplicationUser> _signInManager, RoleManager<ApplicationRole> _roleManager, IJwtProvider _jwtProvider, ApplicationDbContext _context) : IAuthService
     {
 
         public async Task<Result<AuthResponse>> GetTokenAsync(string email, string password, CancellationToken cancellationToken = default)
@@ -87,6 +87,20 @@ namespace Employee_Management_System.Services
             await _userManager.UpdateAsync(user);
             return Result.Success();
         }
+        public async Task<Result> UpdateEmailAsync(int id, UpdateEmailRequest request, CancellationToken cancellationToken = default)
+        {
+            var employee = await _context.Employees.Where(x => x.Id == id).Include(x => x.User).FirstOrDefaultAsync(cancellationToken);
+            if (employee is null)
+                return Result.Failure(EmployeeErrors.EmployeeNotFound);
 
+            var isDuplicatedEmail = await _context.Users.AnyAsync(x => x.Email == request.Email, cancellationToken);
+            if (isDuplicatedEmail)
+                return Result.Failure(UserErrors.DuplicatedEmail);
+
+            employee.User.Email = request.Email;
+            _context.Users.Update(employee.User);
+            await _context.SaveChangesAsync(cancellationToken);
+            return Result.Success();
+        }
     }
 }

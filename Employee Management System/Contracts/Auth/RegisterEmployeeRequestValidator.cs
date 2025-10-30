@@ -1,6 +1,4 @@
-﻿using FluentValidation;
-
-namespace Employee_Management_System.Contracts.Auth
+﻿namespace Employee_Management_System.Contracts.Auth
 {
     public class RegisterEmployeeRequestValidator :AbstractValidator<RegisterEmployeeRequest>
     {
@@ -9,7 +7,9 @@ namespace Employee_Management_System.Contracts.Auth
             RuleFor(x => x.Email).NotNull().EmailAddress();
             RuleFor(x => x.FirstName).NotNull().MaximumLength(50);
             RuleFor(x => x.LastName).NotNull().MaximumLength(50);
-            RuleFor(x => x.Password).NotNull();
+            RuleFor(x => x.Password).NotNull()
+                .WithMessage("Password must be at least 8 characters, include an uppercase letter, lowercase letter, number, and special character.");
+            
             RuleFor(x => x.Role).NotNull();
 
             RuleFor(x => x.WorkPhoneNumber).Matches(@"^(01)[0-9]{9}$").NotEmpty()

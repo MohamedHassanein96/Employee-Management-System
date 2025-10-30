@@ -22,6 +22,14 @@
             return Ok(result.Value);
         }
 
+        [HttpGet("all-deleted")]
+        [Authorize(Roles =DefaultRoles.HR)]
+        public async Task<IActionResult> GetAllDeleted(CancellationToken cancellationToken)
+        {
+            var result = await _employeeService.GetAllDeletedAsync(cancellationToken);
+            return Ok(result.Value);
+        }
+
         [HttpPost("{id}")]
         [Authorize(Roles = DefaultRoles.HR)]
         public async Task<IActionResult> Add([FromRoute] int id, [FromBody] RegisterEmployeeRequest request, CancellationToken cancellationToken)
@@ -31,13 +39,7 @@
         }
 
 
-        [HttpPut("{id}/change-email")]
-        [Authorize(Roles = $"{DefaultRoles.HR},{DefaultRoles.Member}")]
-        public async Task<IActionResult> UpdateEmail([FromRoute] int id, [FromBody] UpdateEmailRequest request, CancellationToken cancellationToken)
-        {
-            var result = await _employeeService.UpdateEmailAsync(id, request, cancellationToken);
-            return result.IsSuccess ? NoContent() : result.ToProblem();
-        }
+       
 
         [HttpPut("{id}")]
         [Authorize(Roles = $"{DefaultRoles.HR},{DefaultRoles.Member}")]

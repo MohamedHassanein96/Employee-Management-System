@@ -42,5 +42,12 @@
             var result = await _authService.ReactivateUserAsync(request, cancellationToken);
             return result.IsSuccess ? NoContent() : NotFound();
         }
+        [HttpPut("{id}/update-email")]
+        [Authorize(Roles = $"{DefaultRoles.HR},{DefaultRoles.Member}")]
+        public async Task<IActionResult> UpdateEmail([FromRoute] int id, [FromBody] UpdateEmailRequest request, CancellationToken cancellationToken)
+        {
+            var result = await _authService.UpdateEmailAsync(id, request, cancellationToken);
+            return result.IsSuccess ? NoContent() : result.ToProblem();
+        }
     }
 }
