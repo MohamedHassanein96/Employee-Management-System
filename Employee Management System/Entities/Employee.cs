@@ -5,7 +5,6 @@
         public int Id { get; set; }
         public string WorkPhoneNumber { get; set; } = string.Empty;
         public DateTime JoiningDate { get; set; }
-        public bool IsActive { get; set; } = true;
         public ICollection<Salary> Salaries { get; set; } = [];
         public int DepartmentId { get; set; }
         public Department Department { get; set; } = default!;

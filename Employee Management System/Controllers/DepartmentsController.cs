@@ -2,10 +2,11 @@
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = DefaultRoles.HR)]
+
     public class DepartmentsController(IDepartmentService _departmentService) : ControllerBase
     {
         [HttpGet("{id}")]
-        [Authorize]
         public async Task<IActionResult> Get([FromRoute]int id,CancellationToken cancellationToken)
         {
             var result = await _departmentService.GetAsync(id, cancellationToken);

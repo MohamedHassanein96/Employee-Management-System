@@ -1,4 +1,5 @@
-﻿namespace Employee_Management_System.Controllers
+﻿
+namespace Employee_Management_System.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -59,5 +60,6 @@
             var result = await _employeeService.DeleteAsync(id, User.GetUserId(), cancellationToken);
             return result.IsSuccess ? NoContent() : result.ToProblem();
         }
+      
     }
 }

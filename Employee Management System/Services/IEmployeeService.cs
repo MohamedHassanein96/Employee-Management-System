@@ -8,6 +8,7 @@
         Task<Result<IEnumerable<EmployeeResponse>>> GetAllAsync(CancellationToken cancellationToken = default);
         Task<Result<IEnumerable<EmployeeResponse>>> GetAllDeletedAsync(CancellationToken cancellationToken = default);
         Task<Result> UpdateAsync(int id, string roleClaim, string userClaim, UpdateEmployeeRequest request, CancellationToken cancellationToken = default);
-        Task<Result> DeleteAsync(int id,string userId ,CancellationToken cancellationToken = default);
+        Task<Result> DeleteAsync(int id,string userId ,CancellationToken cancellationToken = default); 
+
     }
 }

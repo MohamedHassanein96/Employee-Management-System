@@ -1,7 +1,4 @@
-﻿
-using Employee_Management_System.Abstractions;
-
-namespace Employee_Management_System.Entities
+﻿namespace Employee_Management_System.Entities
 {
     public class Department :ISoftDeletable
     {

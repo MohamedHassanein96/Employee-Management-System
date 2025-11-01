@@ -12,7 +12,7 @@
         }
         public async Task<Result<DepartmentResponse>> AddAsync(DepartmentRequest request, CancellationToken cancellationToken = default)
         {
-            var isDuplicatedDepartmentTitle = await _context.Departments.AnyAsync(d=>d.Name == request.Name,cancellationToken);
+            var isDuplicatedDepartmentTitle = await _context.Departments.IgnoreQueryFilters().AnyAsync(d=>d.Name == request.Name,cancellationToken);
             if (isDuplicatedDepartmentTitle)
                 return Result.Failure<DepartmentResponse>(DepartmentErrors.DuplicatedDepartmentTitle);
 
@@ -44,9 +44,11 @@
         {
            return await _context.Departments.AsNoTracking().ProjectToType<DepartmentResponse>().ToListAsync(cancellationToken);
         }
+       
+
         public async Task<Result> UpdateAsync(int id,DepartmentRequest request, CancellationToken cancellationToken = default)
         {
-            var isDuplicatedDepartmentTitle = await _context.Departments.AnyAsync(d => d.Name == request.Name && d.Id !=id, cancellationToken);
+            var isDuplicatedDepartmentTitle = await _context.Departments.IgnoreQueryFilters().AnyAsync(d => d.Name == request.Name && d.Id !=id, cancellationToken);
             if (isDuplicatedDepartmentTitle)
                 return Result.Failure(DepartmentErrors.DuplicatedDepartmentTitle);
 

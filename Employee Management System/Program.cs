@@ -28,6 +28,7 @@ namespace Employee_Management_System
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddScoped<ISalaryService, SalaryService>();
 
             builder.Services.AddIdentity<ApplicationUser,ApplicationRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();

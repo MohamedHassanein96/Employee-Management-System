@@ -25,7 +25,7 @@
                    employee.User.Email!,
                    employee.WorkPhoneNumber,
                    DateOnly.FromDateTime(employee.JoiningDate),
-                   employee.IsActive,
+                   employee.IsDeleted,
                    employee.DepartmentId
            );
 
@@ -45,7 +45,7 @@
                      x.User.Email!,
                      x.WorkPhoneNumber,
                      DateOnly.FromDateTime(x.JoiningDate),
-                     x.IsActive,
+                     x.IsDeleted,
                      x.DepartmentId)
                  ).ToListAsync(cancellationToken);
 
@@ -59,7 +59,7 @@
         {
             var employees = await _context.Employees
                  .AsNoTracking()
-                 .Where(x=>!x.IsActive)
+                 .Where(x=>x.IsDeleted)
                  .Select(x =>
                  new EmployeeResponse(
                      x.Id,
@@ -68,7 +68,7 @@
                      x.User.Email!,
                      x.WorkPhoneNumber,
                      DateOnly.FromDateTime(x.JoiningDate),
-                     x.IsActive,
+                     x.IsDeleted,
                      x.DepartmentId)
                  ).ToListAsync(cancellationToken);
 
@@ -107,14 +107,13 @@
                 request.Email,
                 request.WorkPhoneNumber,
                 DateOnly.FromDateTime(employee.JoiningDate),
-                employee.IsActive,
+                employee.IsDeleted,
                 employee.DepartmentId
             );
 
             return Result.Success(employeeResponse);
 
-        }
-      
+        }   
         public async Task<Result> UpdateAsync(int id, string roleClaim, string userIdClaim, UpdateEmployeeRequest request, CancellationToken cancellationToken = default)
         {
 
@@ -147,7 +146,7 @@
             if (await _context.Employees.FirstOrDefaultAsync(x => x.Id == id,  cancellationToken) is not { } employee)
                 return Result.Failure(EmployeeErrors.EmployeeNotFound);
 
-            employee.IsActive = false;
+            employee.IsDeleted = true;
             employee.DeletedBy = userId;
             employee.DateDeleted = DateTime.UtcNow;
 
@@ -155,6 +154,6 @@
             await _context.SaveChangesAsync(cancellationToken);
             return Result.Success();
         }
-
+       
     }
 }

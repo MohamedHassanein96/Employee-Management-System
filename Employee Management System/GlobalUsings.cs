@@ -17,6 +17,8 @@ global using Employee_Management_System.Extensions;
 global using Employee_Management_System.Errors;
 global  using Employee_Management_System.Contracts.Employee;
 global using FluentValidation;
+global using Employee_Management_System.Contracts.Salary;
+
 
 
 
